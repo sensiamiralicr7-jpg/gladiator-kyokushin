@@ -61,6 +61,40 @@ img {
   border-radius: 12px;
 }
 
+
+/* قاب عمودی برای تمام عکس‌های سایت */
+img {
+  max-width: 100%;
+}
+
+/* عکس‌های مربی و گالری */
+.gallery img,
+.coach img,
+#gallery img,
+#coach img,
+.gallery-item img,
+.coach-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* نمایش مناسب در موبایل */
+@media (max-width: 768px) {
+  .gallery img,
+  .coach img,
+  #gallery img,
+  #coach img,
+  .gallery-item img,
+  .coach-image {
+    aspect-ratio: 3 / 4;
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
