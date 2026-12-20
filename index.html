@@ -353,11 +353,18 @@ $("loginButton").addEventListener("click", async () => {
     .eq("id", data.user.id)
     .maybeSingle();
 
-  if (profileError || !profile) {
-    await db.auth.signOut();
-    message("adminMessage", "این حساب در فهرست مدیران سایت ثبت نشده است.");
-    return;
-  }
+  if (profileError) {
+  console.error("Profile error:", profileError);
+  await db.auth.signOut();
+  message("adminMessage", "خطای دیتابیس: " + profileError.message);
+  return;
+}
+
+if (!profile) {
+  await db.auth.signOut();
+  message("adminMessage", "حساب مدیر در جدول پیدا نشد.");
+  return;
+}
 
   $("loginArea").classList.add("hidden");
   $("adminArea").classList.remove("hidden");
