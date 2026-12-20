@@ -265,7 +265,6 @@ $("loginButton").addEventListener("click", async () => {
     message("adminMessage", "ورود انجام نشد. ایمیل و رمز عبور حساب Supabase را بررسی کنید.");
     return;
   }
-
   const { data: profile, error: profileError } = await db
     .from("admin_profiles")
     .select("id")
