@@ -196,6 +196,11 @@ img {
       <h3>ویرایش اطلاعات سایت</h3>
       <label>نام مربی</label>
       <input id="editCoachName">
+      <label>عنوان خوش‌آمدگویی</label>
+<input id="editWelcomeTitle">
+
+<label>متن خوش‌آمدگویی</label>
+<textarea id="editWelcomeText" rows="4"></textarea>
       <label>معرفی مربی</label>
       <textarea id="editCoachBio" rows="4"></textarea>
       <button class="btn" id="saveTextButton" type="button">ذخیره تغییرات متن</button>
@@ -331,6 +336,30 @@ async function loadContent() {
     return;
   }
   const values = {};
+const values = {};
+
+(data || []).forEach(item => values[item.content_key] = item.content_value);
+
+if (values.welcome_title) {
+  $("editWelcomeTitle").value = values.welcome_title;
+  document.querySelector("#about h2").textContent = values.welcome_title;
+} else {
+  $("editWelcomeTitle").value = document.querySelector("#about h2").textContent;
+}
+
+if (values.welcome_text) {
+  $("editWelcomeText").value = values.welcome_text;
+  document.querySelector("#about .panel p").textContent = values.welcome_text;
+} else {
+  $("editWelcomeText").value = document.querySelector("#about .panel p").textContent;
+}  $("editWelcomeTitle").value = values.welcome_title;
+  document.querySelector("#about h2").textContent = values.welcome_title;
+}
+
+if (values.welcome_text) {
+  $("editWelcomeText").value = values.welcome_text;
+  document.querySelector("#about .panel p").textContent = values.welcome_text;
+}
   (data || []).forEach(item => values[item.content_key] = item.content_value);
 
   if (values.coach_name) {
@@ -432,9 +461,11 @@ $("saveTextButton").addEventListener("click", async () => {
   }
 
   const rows = [
-    {content_key:"coach_name",content_value:$("editCoachName").value.trim()},
-    {content_key:"coach_bio",content_value:$("editCoachBio").value.trim()}
-  ];
+  {content_key:"coach_name",content_value:$("editCoachName").value.trim()},
+  {content_key:"coach_bio",content_value:$("editCoachBio").value.trim()},
+  {content_key:"welcome_title",content_value:$("editWelcomeTitle").value.trim()},
+  {content_key:"welcome_text",content_value:$("editWelcomeText").value.trim()}
+];
   const { error } = await db.from("site_content").upsert(rows, {onConflict:"content_key"});
   if (error) {
     console.error(error);
@@ -443,6 +474,8 @@ $("saveTextButton").addEventListener("click", async () => {
   }
   $("coachName").textContent = rows[0].content_value;
   $("coachBio").textContent = rows[1].content_value;
+  document.querySelector("#about h2").textContent = rows[2].content_value;
+document.querySelector("#about .panel p").textContent = rows[3].content_value;
   message("adminMessage", "تغییرات متن ذخیره شد.");
 });
 
