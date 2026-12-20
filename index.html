@@ -206,6 +206,36 @@ function clearMessage(id) {
   $(id).textContent = "";
   $(id).classList.add("hidden");
 }
+  const recoveryParams = new URLSearchParams(window.location.hash.substring(1));
+
+if (recoveryParams.get("type") === "recovery") {
+  $("resetPasswordArea").classList.remove("hidden");
+}
+
+$("saveNewPassword").addEventListener("click", async () => {
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
+
+  if (password.length < 8) {
+    message("resetMessage", "رمز باید حداقل ۸ کاراکتر باشد.");
+    return;
+  }
+
+  if (password !== confirm) {
+    message("resetMessage", "رمزها یکسان نیستند.");
+    return;
+  }
+
+  const { error } = await db.auth.updateUser({ password });
+
+  if (error) {
+    message("resetMessage", "خطا: " + error.message);
+  } else {
+    message("resetMessage", "رمز جدید با موفقیت ذخیره شد.");
+    $("newPassword").value = "";
+    $("confirmPassword").value = "";
+  }
+});
   $("resetPasswordButton").addEventListener("click", async () => {
   const email = $("adminEmail").value.trim();
 
