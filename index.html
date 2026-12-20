@@ -44,6 +44,23 @@ footer{text-align:center;background:#080808;border-top:3px solid #d71920;padding
 table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}
 td,th{border:1px solid #444;padding:9px;text-align:right;white-space:nowrap}
 button:disabled{opacity:.5}
+
+/* نمایش عمودی همه عکس‌ها */
+img {
+  max-width: 100%;
+}
+
+/* قاب عمودی عکس‌های مربی و گالری */
+.gallery img,
+.coach img,
+#gallery img,
+#coach img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
 </style>
 </head>
 <body>
