@@ -374,7 +374,6 @@ if (values.welcome_text) {
   $("editWelcomeText").value = values.welcome_text;
   document.querySelector("#about .panel p").textContent = values.welcome_text;
 }
-  (data || []).forEach(item => values[item.content_key] = item.content_value);
 
   if (values.coach_name) {
     $("coachName").textContent = values.coach_name;
