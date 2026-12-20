@@ -377,6 +377,7 @@ async function loadContent() {
   });
 }
 
+function showImage(slot, url) {
   const holder = $(slot === "coach" ? "coachPhoto" : slot);
   const img = document.createElement("img");
   img.src = url;
