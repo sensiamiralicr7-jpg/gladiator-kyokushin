@@ -192,7 +192,24 @@ function clearMessage(id) {
   $(id).textContent = "";
   $(id).classList.add("hidden");
 }
+$("resetPasswordButton").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
 
+  if (!email) {
+    message("adminMessage", "ابتدا ایمیل مدیر را وارد کنید.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://sensiamiralicr7-jpg.github.io/gladiator-kyokushin/"
+  });
+
+  if (error) {
+    message("adminMessage", "خطا: " + error.message);
+  } else {
+    message("adminMessage", "لینک بازیابی رمز به ایمیلت ارسال شد.");
+  }
+});
 async function loadContent() {
   const { data, error } = await db.from("site_content")
     .select("content_key,content_value");
